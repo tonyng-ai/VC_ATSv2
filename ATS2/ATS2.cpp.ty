@@ -1,0 +1,351 @@
+#include <sys/types.h>
+#ifdef _WIN32
+	#define _CRT_SECURE_NO_WARNINGS
+	#include <Windows.h>
+#else
+	#include <unistd.h>
+#endif
+//#include <sys/socket.h>
+//#include <netinet/in.h>
+//#include <arpa/inet.h>
+//#include <netdb.h>
+#include <stdio.h>
+//#include <unistd.h> /* close */
+#include <fcntl.h>
+
+#include <thread>
+#include <string>
+
+#include "Logger.h"
+#include "server/cppinterface.h"
+#include "ATSL2.h"
+#include "Const.h"
+#include "db/SysInfo.h"
+#include "ats/proc/ATSV1Trigger.h"
+#include "ats/proc/Cmd.h"
+
+#define SERVER_PORT 19713
+
+extern ATS::ATSL2  _atsL2_;
+extern ATS::util::IClient * _atsL1_;
+extern std::mutex 		atsL2_main_lock;
+extern std::condition_variable atsL2_main_cv;
+extern std::int32_t _atsID_;
+extern std::int32_t _SysID_;
+extern ATS::Logger	* _log_;
+
+
+// ---------------- Thread for trigger server (cmd from DB) --------------------
+int triggerSocketID;
+char triggerIP[100];
+int  triggerPort;
+struct sockaddr_in tservaddr;
+//struct hostent *h;
+
+bool triggerSock()
+{
+    /* socket create and verification
+    triggerSocketID = socket(AF_INET, SOCK_STREAM, 0);
+    if (triggerSocketID == -1) {
+        printf("socket creation failed...\n");
+        return false;
+    }
+    bzero(&tservaddr, sizeof(tservaddr));
+
+    // assign IP, PORT
+    tservaddr.sin_family = AF_INET;
+    tservaddr.sin_addr.s_addr = htonl(INADDR_ANY);
+    tservaddr.sin_port = htons(triggerPort);
+
+    // Binding newly created socket to given IP and verification
+    if ((bind(triggerSocketID, (struct sockaddr *)&tservaddr, sizeof(tservaddr))) != 0) {
+        printf("socket bind failed...\n");
+        return false;
+    }
+
+    // Now server is ready to listen and verification
+    if ((listen(triggerSocketID, 5)) != 0) {
+        printf("Listen failed...\n");
+        return false;
+    }
+	*/
+    return true;
+}
+
+void triggerServer()
+{
+	/*
+	int connfd,len;
+	struct sockaddr_in cli;
+    char buff[256];
+    std::int32_t triggerid = 0;
+	while (true) {
+		if (triggerSock()) {
+
+			while (true) {
+				len = sizeof(cli);
+printf("waiting trigger socket\n");
+				connfd = accept(triggerSocketID, (struct sockaddr *)&cli, (socklen_t *)&len);
+				if (connfd < 0) {
+					printf("server accept failed...\n");
+					exit(0);
+				}
+printf("get a trigger socket\n");
+		        fcntl(connfd, F_SETFL, O_NONBLOCK); // Change the socket into non-blocking state
+
+			    int n=0,m;
+		        bzero(buff, 256);
+			    for (int i=0;i<50;i++) {
+			        m = read(connfd, buff+n, 256-n);
+			        if (m>0) {
+			        	n = n+m;
+printf("read %d  [0] %d\n",n,buff[0]);
+			        	if (n==buff[0]) {
+			        		// get full command  TODO
+			        		ATS::ATSV1Trigger * trigger = new ATS::ATSV1Trigger();
+			        		trigger->_triggerID = triggerid;
+			        		buff[n]='\0';
+			        		std::string data{buff+1};
+			        		trigger->_trigger_str = data;
+			        		_atsL2_._dm.postTask((ATS::Cmd *)trigger);
+
+			        		triggerid++;
+			        		break;
+			        	}
+			        }
+			        usleep(1000);
+			    }
+			    close(connfd);
+			}
+		}
+		else {
+			// TODO socket fail
+printf("trigger server socket fail!!!");
+		}
+	}
+    //  close the socket
+printf("++++++++++++ trigger server closed!!!!!!!!!!!!\n\n");
+    close(triggerSocketID);
+	*/
+}
+// ---------------- Thread for trigger server (cmd from DB) --------------------
+
+
+// ------------------------ Thread for ATS2 Layer2 --------------------------
+// This thread initialize Layer2 and start thread pool for Layer2 (TODO)
+void atsL2ProcessTaskQueue()
+{
+	  // here process task queue (TODO multi-thread)
+	  while (true) {
+		  if (_atsL2_._dm.processTask()==false) {
+			  // not task in queue
+#ifdef _WIN32
+			  Sleep(100);
+#else
+			  usleep(100);
+#endif
+
+		  }
+	  }
+}
+void atsL2_main ()
+{
+	// wait until atsL1 ready
+    {
+	std::unique_lock<std::mutex> lck(atsL2_main_lock);
+	atsL2_main_cv.wait(lck);
+    }
+    // initialize atsL1
+    _atsL2_.init_atsL1();
+
+    // init L2 services
+    ATS::SysInfo sinfo = _atsL2_._dbm.querySysInfo(_atsID_);
+    if (sinfo.isNull()) {
+    	// error
+    	_log_->error("Cannot find system configuration! Running in ATSV2 mode only.");
+    	atsL2ProcessTaskQueue();
+    }
+    else {
+		char buf[1024];
+    	  sprintf(buf,"ATS Layer 2: %d Trigger server at: %d",_SysID_,sinfo._triggerPort);
+    	  _log_->info(buf);
+    	  std::thread thread2 = std::thread(triggerServer);
+    	  strcpy(triggerIP,sinfo._triggerIP.c_str());
+    	  triggerPort = sinfo._triggerPort;
+    	  atsL2ProcessTaskQueue();
+    	  thread2.join(	);
+    }
+}
+// ------------------------ Thread for ATS2 Layer2 --------------------------
+
+
+// ---------------- Thread to poll and process messages sent by Layer1 --------------------
+void getMessage ()  // TODO message process
+{
+    while (true) {
+	ATS::util::Msg * msg =  (ATS::util::Msg *)_atsL1_->pollMsg(); // thread is blocked if no msg in queue
+	try {
+		printf("GET MESSAGE TYPE: %d\n",msg->getMsgType());
+		_atsL2_._dm.processATSL1MSG(msg);
+	} catch (...) {
+		_log_->error("Error in process ATS L1 Message!");
+	}
+	}
+}
+// ---------------- Thread to poll and process messages sent by Layer1 --------------------
+
+
+
+// --------------------- TCP socket to Layer1 -----------------------------
+int tcpSocketID;
+
+char atsIP[100];
+int  atsPort;
+struct sockaddr_in localAddr, servAddr;
+struct hostent *h;
+
+bool connect() {
+  int rc;
+  h = gethostbyname(atsIP);
+  if(h==NULL) {
+    printf("unknown host '%s'\n",atsIP);
+    return false;
+  }
+
+  servAddr.sin_family = h->h_addrtype;
+  memcpy((char *) &servAddr.sin_addr.s_addr, h->h_addr_list[0], h->h_length);
+  servAddr.sin_port = htons(atsPort);
+
+  /* create socket */
+  tcpSocketID = socket(AF_INET, SOCK_STREAM, 0);
+  if(tcpSocketID<0) {
+    perror("cannot open socket ");
+    return false;
+  }
+
+  /* bind any port number */
+  localAddr.sin_family = AF_INET;
+  localAddr.sin_addr.s_addr = htonl(INADDR_ANY);
+  localAddr.sin_port = htons(0);
+
+  rc = bind(tcpSocketID, (struct sockaddr *) &localAddr, sizeof(localAddr));
+  if(rc<0) {
+    perror("error ");
+    return false;
+  }
+
+  /* connect to server */
+  rc = connect(tcpSocketID, (struct sockaddr *) &servAddr, sizeof(servAddr));
+  if(rc<0) {
+    perror("cannot connect ");
+    return false;
+  }
+  return true;
+}
+
+bool sendAtsData(std::uint8_t * data, int datalen)
+{
+	/*
+    int rc;
+    rc = send(tcpSocketID, data, datalen, 0);
+printf("Send data %d bytes return : %d\n",datalen,rc);
+    if(rc<0) {
+      perror("cannot send data ");
+      close(tcpSocketID);
+      exit(1);
+
+    }
+	*/
+    return true;
+}
+
+void readFromLayer1()
+{
+	/*
+	  int rc;
+	  do {
+	     if (connect()) {
+	printf("connected..........\n");
+		  do {
+		      if (_atsL1_->initClient(_atsID_,_SysID_)==false) {
+			    printf("cannot init client\n");
+			    sleep(3);
+		      }
+
+		      unsigned char buf[4096];
+		      while (true) {
+			  rc = recv(tcpSocketID,buf,4096,0);
+			  if (rc<1) {
+				printf("lost connect\n");
+				break;
+			  }
+		printf("receive data len %d\n",rc);
+		_atsL1_->readProcess(buf,rc);
+		      }
+		      _atsL1_->lost_ats();
+		      while (!connect()) {
+			sleep(1);
+		      }
+		   } while (true);
+	      }
+	      sleep(2);
+	  } while (true);
+	  */
+}
+
+
+// --------------------- TCP socket to Layer1 -----------------------------
+
+// ------------------ Other part entry ------------------------------------
+void otherPart()
+{
+}
+// ------------------ Other part entry ------------------------------------
+
+
+// ------------------ Program main entry ------------------------------------
+int main (int argc, char *argv[]) {
+
+  // chack command line are correct
+  if(argc <= 1) {
+    printf("usage: %s <server>\n",argv[0]);
+    exit(1);
+  }
+
+  // setup logger (TODO)
+  _log_ = new ATS::Logger();
+
+  // Port to connect ATS layer 1
+  strcpy(atsIP,argv[1]);
+  atsPort = SERVER_PORT;  // TODO configurable
+
+  // TODO ATS layer 1 id and ATS layer 2 id
+  _atsID_ = 1;
+  _SysID_ =50;
+
+  char buf[1024];
+  sprintf(buf,"ATS Layer 2: %d --- ATS Layer 1: %d",_SysID_,_atsID_);
+  _log_->info(buf);
+  // connect to ATS layer 1
+  _atsL1_ = new ATS::util::IClient{_SysID_,_atsID_};
+
+  // start thread for ATS layer 2
+  std::thread thread = std::thread(atsL2_main);
+  // start thread for message queue process (from ATS layer 1)
+  std::thread thread1 = std::thread(getMessage);
+  // start thread for other part
+  std::thread thread2 = std::thread(otherPart);
+
+  // main trhead is used to read tcp connection from ATS layer 1
+  readFromLayer1();
+
+  // --- normally won't get here -----
+
+  thread2.join();
+  thread1.join();
+  thread.join();
+
+return 0;
+
+}
+

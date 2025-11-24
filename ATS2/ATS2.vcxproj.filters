@@ -1,0 +1,246 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source Files\ats">
+      <UniqueIdentifier>{07791ac1-13ab-4353-9968-5af1d4958e1a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\db">
+      <UniqueIdentifier>{876b5ac9-4c85-4bb0-ae34-3f39882772b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\server">
+      <UniqueIdentifier>{06cadeea-b0c3-4667-8aea-ef1b91b48363}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\ats">
+      <UniqueIdentifier>{975e9e9e-306d-4e11-8e8d-6ec6ef49292c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\ats\proc">
+      <UniqueIdentifier>{c091202a-c7b0-4647-8030-d3c08d6b878e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\ats\proc">
+      <UniqueIdentifier>{4c2db8fd-e2e7-4654-8bcb-b42e7b03f97e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\db">
+      <UniqueIdentifier>{9f79ee76-b025-4cd2-8e47-626a20f43f9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\db\ats1">
+      <UniqueIdentifier>{db0048ec-2fcc-4a57-9032-6b8c370be56c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\db\ats1">
+      <UniqueIdentifier>{d0eb3dd2-2f53-4a61-9ad9-a3abb96d1369}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\server">
+      <UniqueIdentifier>{a3c97456-3590-4f6e-808e-1b09a123c1d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\ODBC">
+      <UniqueIdentifier>{707a90bf-f139-4c2a-8970-7a543ba8112d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\ODBC">
+      <UniqueIdentifier>{23aa57f1-17e6-4a98-820e-39ff0c7fe980}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ATS2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ATSL2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Globle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Logger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\TradeUnit.cpp">
+      <Filter>Source Files\ats</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\Manager.cpp">
+      <Filter>Source Files\ats</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\Order.cpp">
+      <Filter>Source Files\ats</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\NullCmd.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\TaskQueue.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\ATSV1Trigger.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\CancelOrder.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\ChangeOrder.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\CheckNewOrder.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\Cmd.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\NewOrder.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="db\SysInfo.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\TradeUnitInfo.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\WarningInfo.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\DBManager.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\ErrorInfo.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\fixserverinfo.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\OrderInfo.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="db\ats1\ATSTOMapping.cpp">
+      <Filter>Source Files\db\ats1</Filter>
+    </ClCompile>
+    <ClCompile Include="server\cppclient.cpp">
+      <Filter>Source Files\server</Filter>
+    </ClCompile>
+    <ClCompile Include="server\cppmessage.cpp">
+      <Filter>Source Files\server</Filter>
+    </ClCompile>
+    <ClCompile Include="asio_test.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ODBC\HelperFunctions.cpp">
+      <Filter>Source Files\ODBC</Filter>
+    </ClCompile>
+    <ClCompile Include="ODBC\StarDB.cpp">
+      <Filter>Source Files\ODBC</Filter>
+    </ClCompile>
+    <ClCompile Include="ODBC\StarODBC.cpp">
+      <Filter>Source Files\ODBC</Filter>
+    </ClCompile>
+    <ClCompile Include="ODBC\tz.cpp">
+      <Filter>Source Files\ODBC</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\CheckCancelOrder.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+    <ClCompile Include="ats\proc\CheckChangeOrder.cpp">
+      <Filter>Source Files\ats\proc</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Logger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ATSL2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Const.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\TradeUnit.h">
+      <Filter>Header Files\ats</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\Manager.h">
+      <Filter>Header Files\ats</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\Order.h">
+      <Filter>Header Files\ats</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\TaskQueue.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\ATSV1Trigger.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\CancelOrder.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\ChangeOrder.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\CheckNewOrder.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\Cmd.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\NewOrder.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\NullCmd.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="db\WarningInfo.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\DBManager.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\ErrorInfo.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\fixserverinfo.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\OrderInfo.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\SysInfo.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\TradeUnitInfo.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="db\ats1\ATSTOMapping.h">
+      <Filter>Header Files\db\ats1</Filter>
+    </ClInclude>
+    <ClInclude Include="server\cppinterface.h">
+      <Filter>Header Files\server</Filter>
+    </ClInclude>
+    <ClInclude Include="ODBC\DebugOut.h">
+      <Filter>Header Files\ODBC</Filter>
+    </ClInclude>
+    <ClInclude Include="ODBC\HelperFunctions.h">
+      <Filter>Header Files\ODBC</Filter>
+    </ClInclude>
+    <ClInclude Include="ODBC\StarDB.h">
+      <Filter>Header Files\ODBC</Filter>
+    </ClInclude>
+    <ClInclude Include="ODBC\StarODBC.h">
+      <Filter>Header Files\ODBC</Filter>
+    </ClInclude>
+    <ClInclude Include="ODBC\tz.h">
+      <Filter>Header Files\ODBC</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\CheckCancelOrder.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+    <ClInclude Include="ats\proc\CheckChangeOrder.h">
+      <Filter>Header Files\ats\proc</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+</Project>
