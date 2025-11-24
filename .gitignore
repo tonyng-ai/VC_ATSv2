@@ -6,6 +6,10 @@
 *.sln.docstates
 *.userprefs
 
+# VS Code
+.vscode/
+*.code-workspace
+
 # Build results
 [Dd]ebug/
 [Dd]ebugPublic/
@@ -21,13 +25,6 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
-# Visual Studio cache/options
-.vs/
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-
 # Visual Studio profiler
 *.psess
 *.vsp
@@ -37,10 +34,7 @@ bld/
 # Visual Studio Trace Files
 *.e2e
 
-# Build results
-[Dd]ebug/
-[Rr]elease/
-x64/
+# Build artifacts
 *.obj
 *.exe
 *.dll
